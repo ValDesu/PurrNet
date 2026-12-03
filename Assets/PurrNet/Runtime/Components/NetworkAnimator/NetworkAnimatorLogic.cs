@@ -148,7 +148,9 @@ namespace PurrNet
             {
                 if (_dirty[j].type == action.type && match(_dirty[j], action))
                 {
-                    _dirty.RemoveAt(i);
+                    // The older one goes: removing the newer sent a stale value when a parameter
+                    // changed twice in one tick with another action in between (true, trigger, false)
+                    _dirty.RemoveAt(j);
                     break;
                 }
             }
